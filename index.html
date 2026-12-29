@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<html>
+<head>
+<meta name="viewport content="width="device-width, initial-scale=1">
+<meta charset="UTF-8">
+<title>NUR ADILAH</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+   <header class="navbar">
+    <div class="logo">NUR ADILAH BINTI ADNAN</div>
+   <nav class="menu">
+	<button class="menu-btn" data-page="index.html" onclick="GoToPage('index.html')">Home</button>
+    <button class="menu-btn" data-page="resume2.html" onclick="GoToPage('resume2.html')">Journey</button>
+	<button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="Toggle dark mode">&#9790;</button>
+   </nav>
+   </header>
+   
+   <main class="page">
+   <div class="kotak">
+   
+   <h1>NUR ADILAH BINTI ADNAN</h1>
+<p class="tagline"><q>A diploma student who enjoys her life alone to achieve her goals.</q></p>
+<p class="muted"> &#128205; Krubong, Melaka · Malaysian</p>
+
+   <div class="clock-card">
+   <div class="clock-label">Current Date & Time</div>
+   <div class="clock-time" id="demoTime">--:--:--</div>
+   <div class="clock-date" id="demoDate">-</div>
+   
+<p class="notify" id="notify"></p>
+    </div>
+    </div>
+   
+   <div class="photo"><img src="dila.jpg" alt="my picture" width="200" height="250"></div>
+   <h2 class="section-title">Personal Details</h2>
+
+<div class="resume">
+<ul class="info-list">
+   <li><span class="k">Name</span> <span>NUR ADILAH BINTI ADNAN</span></li>
+   <li><span class="k">Age</span> <span>18 years old</span></li>
+   <li><span class="k">Date of Birth</span> <span>09 July 2008</span></li>
+   <li><span class="k">Education</span> <span>Sijil Pelajaran Malaysia (SPM)</span></li>
+   <li><span class="k">Email</span> <span><a href="mailto:nuradilah090708@gmail.com">Send email</a></span></li>
+</ul>
+</div>
+
+<p class="center">
+<button class="testbtn" onclick="GoToPage('resume2.html')">Get To Know Me Better &#8594;</button>
+</p></main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
