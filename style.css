@@ -190,6 +190,45 @@ a { text-decoration: none; }
   line-height: 1;
   transition: background 0.15s ease;
 }
+
+.upload-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  border: 2px dashed #9ccbf0;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.upload-row input {
+  flex: 1;
+  min-width: 200px;
+  padding: 10px;
+  border: 1px solid #9ccbf0;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.upload-row .testbtn { width: 140px; }
+
+#commentForm input,
+#commentForm textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 14px;
+  border: 1px solid #c5dfef;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+#commentForm textarea { height: 120px; resize: vertical; }
+#commentForm { text-align: center; }
+
 .theme-btn:hover { background: #6cb6ef; }
 
 body.dark h1 { color: #9fd0ff; }
