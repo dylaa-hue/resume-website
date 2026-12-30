@@ -1,0 +1,63 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MY JOURNEY</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+   <header class="navbar">
+    <div class="logo">NUR ADILAH BINTI ADNAN</div>
+   <nav class="menu">
+	<button class="menu-btn" data-page="index.html" onclick="GoToPage('index.html')">Home</button>
+    <button class="menu-btn" data-page="resume2.html" onclick="GoToPage('resume2.html')">Journey</button>
+	<button class="menu-btn" data-page="work.html" onclick="GoToPage('work.html')">Assignment</button>
+	<button class="menu-btn" data-page="game.html" onclick="GoToPage('game.html')">Game</button>
+	<button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="Toggle dark mode">&#9790;</button>
+   </nav>
+   </header>
+   <main class="page">
+ 
+<h2 class="section-title">Tom &amp; Jerry: The Kitchen Chase</h2>
+  <div class="resume" style="text-align: center;">
+    <p class="intro-quote"><q>Help Tom catch clever Jerry before the timer runs out!</q></p>
+	
+	<div class="game-scoreboard">
+	  <div class="score-pill">Score: <span id="scoreText">0</span></div>
+	  <div class="score-pill">Time Left: <span id="timerText">30</span>s</div>
+	</div>
+	
+	<div class="canvas-wrapper">
+	  <canvas id="gameCanvas" width="500" height="360"></canvas>
+	</div>
+	  
+    <div style="margin-top: 14px;">
+	  <button class="testbtn" id="startBtn" onclick="startTomJerryGame()">Start Chase</button>
+	  <button class="testbtn" onclick="resetTomJerryGame()">Reset</button>
+	</div>
+	 
+	<div class="mobile-controls">
+	  <button class="dpad-btn up" onclick="setPlayerDir(0, -1)">▲</button>
+	  <div class="dpad-middle">
+	  <button class="dpad-btn left" onclick="setPlayerDir(-1, 0)">◀</button>
+	  <button class="dpad-btn down" onclick="setPlayerDir(0, 1)">▼</button>
+	  <button class="dpad-btn right" onclick="setPlayerDir(1, 0)">▶</button>
+	  </div>
+	</div>
+	
+	<p class="muted" style="margin-top: 10px;">Use <strong>Arrow Keys</strong> or <strong>W, A, S, D</strong> on your keyboard to move Tom.</p>
+	
+   </div>
+	
+<p class="center">
+  <button class="testbtn" onclick="GoToPage('index.html')">← Return Home</button>
+</p>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>

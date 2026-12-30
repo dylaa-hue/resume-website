@@ -7,7 +7,7 @@ body {
   background-position: center;
   background-repeat: no-repeat;
   background-attachment: fixed;
-  font-family: Arial, "Segoe UI", system-ui, sans serif;
+  font-family: Arial, "Segoe UI", system-ui, sans-serif;
   color: #16324f;
   margin: 0;
   min-height: 100vh;
@@ -191,44 +191,6 @@ a { text-decoration: none; }
   transition: background 0.15s ease;
 }
 
-.upload-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  align-items: center;
-  border: 2px dashed #9ccbf0;
-  border-radius: 12px;
-  padding: 14px;
-  margin-bottom: 14px;
-}
-
-.upload-row input {
-  flex: 1;
-  min-width: 200px;
-  padding: 10px;
-  border: 1px solid #9ccbf0;
-  border-radius: 8px;
-  font-size: 15px;
-}
-
-.upload-row .testbtn { width: 140px; }
-
-#commentForm input,
-#commentForm textarea {
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: 14px;
-  margin-bottom: 14px;
-  border: 1px solid #c5dfef;
-  border-radius: 10px;
-  font-family: inherit;
-  font-size: 15px;
-}
-
-#commentForm textarea { height: 120px; resize: vertical; }
-#commentForm { text-align: center; }
-
 .theme-btn:hover { background: #6cb6ef; }
 
 body.dark h1 { color: #9fd0ff; }
@@ -242,6 +204,81 @@ body.dark .lang-tag { background: #243c57; color: #cfe6fb; }
 body.dark .tl-title { color: #e6f0fa; }
 body.dark .muted, body.dark .intro-quote, body.dark .tl-org, body.dark .goal-text { color: #a9c3da; }
 
+.game-scoreboard {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.score-pill {
+  background: #d8ebfc;
+  color: #14508f;
+  font-weight: 800;
+  font-size: 16px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid #9ccbf0;
+}
+
+.canvas-wrapper {
+  display: flex;
+  justify-content: center;
+  margin: 10px auto;
+}
+
+#gameCanvas {
+  background: #f7fbff;
+  border: 4px solid #2f80d7;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(28, 102, 184, 0.2);
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+body.dark #gameCanvas {
+  background: #111c2a;
+  border-color: #6cb6ef;
+}
+
+body.dark .score-pill {
+  background: #243c57;
+  color: #cfe6fb;
+  border-color: #2c445e;
+}
+
+.mobile-controls {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.dpad-middle {
+  display: flex;
+  gap: 8px;
+}
+
+.dpad-btn {
+  width: 52px;
+  height: 52px;
+  font-size: 20px;
+  font-weight: bold;
+  background: #2f80d7;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(28, 102, 184, 0.3);
+}
+
+@media (max-width: 700px) {
+  .mobile-controls {
+    display: flex;
+  }
+}
 
 @media (max-width: 640px) {
   .tag-photos { grid-template-columns: repeat(2, 1fr); }

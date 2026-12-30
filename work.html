@@ -14,38 +14,19 @@
 	<button class="menu-btn" data-page="index.html" onclick="GoToPage('index.html')">Home</button>
     <button class="menu-btn" data-page="resume2.html" onclick="GoToPage('resume2.html')">Journey</button>
 	<button class="menu-btn" data-page="work.html" onclick="GoToPage('work.html')">Assignment</button>
+    <button class="menu-btn" data-page="game.html" onclick="GoToPage('game.html')">Game</button>
 	<button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="Toggle dark mode">&#9790;</button>
    </nav>
    </header>
    <main class="page">
 
-<h2 class="section-totle">My Assignment</h2>
+<h2 class="section-title">My Assignment</h2>
  <div class="resume">
-   <div class="upload-row">
-     <input type="file" id="fileInput">
-      <button class="testbtn" id="addFile">Upload File</button>
-   </div>
-   <p><input type="url" id="linkInput" placeholder="https://...">
-      <button class="testbtn" id="addLink">Add Link</button.</p>
+   <ul class="achv-list">
+     <li><a href="Wounded Soul EDT.pdf" target="_blank">&#128196; WOUNDED SOUL</a></li>
+	 <li><a href="PRACTICAL WORK PF.pdf" target="_blank">&#128196; Practical Work PF</a></li>
+   </ul>
  </div>
- 
-<h2 class="section-title">Assignment Saved</h2>
-<div class="resume">
-  <ul class="achv-list" id="workList"></ul>
- </div>
- 
-<h2 class="section-title">Comment Section</h2>
-  <div class="resume comment"
-	 <form id="commentForm">
-	   <input type="text" id="nameInput" placeholder="Your Name" required>
-		
-	   <textarea id="commentInput" placeholder="Write Your Comment Here..." required></textarea>
-	   <button type="submit" class="testbtn">Submit Comment</button>
-     </form>
-  <p id="commentMsg"></p>
-  <div id="commentList"></div>
-  </div>
-
 
 <p class="center">
   <button class="testbtn" onclick="GoToPage('index.html')">← Return Home</button>
@@ -54,8 +35,6 @@
 </main>
 
 <script src="script.js"></script>
-<scrpit src="upload.js"></script>
-<script src="comment.js"></script>
 
 </body>
 </html>
