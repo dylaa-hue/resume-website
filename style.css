@@ -370,3 +370,24 @@ body.dark .tile {
 @media (max-width: 640px) {
   .tag-photos { grid-template-columns: repeat(2, 1fr); }
 }
+
+@media (max-width: 600px) {
+.resume {
+    padding: 16px 12px;
+    width: 92%;
+    margin: 0 auto;
+    box-sizing: border-box;
+  }
+
+  .resume table {
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  .resume table th,
+  .resume table td {
+    font-size: 13px;
+    padding: 6px 4px;
+    word-break: break-word;
+  }
+}
