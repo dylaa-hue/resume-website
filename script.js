@@ -30,6 +30,7 @@ document.querySelectorAll('img').forEach(function (img) {
   });
 });
 
+//DARK MODE
 function setTheme(dark) {
   document.body.classList.toggle('dark', dark);
   var btn = document.getElementById('themeBtn');
@@ -44,6 +45,7 @@ function toggleTheme() {
 
 setTheme(localStorage.getItem('theme') === 'dark');
 
+//GAME
 var canvas = document.getElementById("gameCanvas");
 var ctx = canvas ? canvas.getContext("2d") : null;
 
@@ -379,3 +381,224 @@ if (ctx) {
   drawJerry(jerry.x, jerry.y, jerry.radius);
   drawTom(tom.x, tom.y, tom.radius);
 }
+
+var board = [
+  [0, 0, 0],
+  [0, 0, 0],
+  [0, 0, 0]
+];
+
+var mathScore = 0;
+var mathTimeLeft = 30;
+var mathTimer = null;
+var isMathPlaying = false;
+
+function endMathGame() {
+  isMathPlaying = false;
+  clearInterval(mathTimer);
+  alert("Time's Up! 🏁\nYour Final Score: " + mathScore + " points!");
+}
+
+function renderBoard() {
+  var boardEl = document.getElementById("mathBoard");
+  if (!boardEl) return;
+  boardEl.innerHTML = "";
+
+  for (var r = 0; r < 3; r++) {
+    for (var c = 0; c < 3; c++) {
+      var val = board[r][c];
+      var tile = document.createElement("div");
+      tile.className = "tile" + (val > 0 ? " tile-" + val : "");
+      tile.textContent = val > 0 ? val : "";
+      boardEl.appendChild(tile);
+    }
+  }
+}
+
+// Add a new random block (2 or 4)
+function addRandomTile() {
+  var emptyCells = [];
+  for (var r = 0; r < 3; r++) {
+    for (var c = 0; c < 3; c++) {
+      if (board[r][c] === 0) emptyCells.push({ r: r, c: c });
+    }
+  }
+  if (emptyCells.length > 0) {
+    var pick = emptyCells[Math.floor(Math.random() * emptyCells.length)];
+    board[pick.r][pick.c] = Math.random() < 0.75 ? 2 : 4;
+  }
+}
+
+// Slide & Combine Row Logic
+function slideRow(row) {
+  var filtered = row.filter(function (x) { return x !== 0; });
+  for (var i = 0; i < filtered.length - 1; i++) {
+    if (filtered[i] === filtered[i + 1]) {
+      filtered[i] *= 2;
+      mathScore += filtered[i];
+      filtered[i + 1] = 0;
+    }
+  }
+  filtered = filtered.filter(function (x) { return x !== 0; });
+  while (filtered.length < 3) filtered.push(0);
+  return filtered;
+}
+
+// Move in 4 directions
+function move(direction) {
+  if (!isMathPlaying) return;
+
+  var changed = false;
+  var oldBoard = JSON.stringify(board);
+
+  if (direction === "left") {
+    for (var r = 0; r < 3; r++) board[r] = slideRow(board[r]);
+  } else if (direction === "right") {
+    for (var r = 0; r < 3; r++) {
+      board[r].reverse();
+      board[r] = slideRow(board[r]);
+      board[r].reverse();
+    }
+  } else if (direction === "up") {
+    for (var c = 0; c < 3; c++) {
+      var col = [board[0][c], board[1][c], board[2][c]];
+      col = slideRow(col);
+      for (var r = 0; r < 3; r++) board[r][c] = col[r];
+    }
+  } else if (direction === "down") {
+    for (var c = 0; c < 3; c++) {
+      var col = [board[2][c], board[1][c], board[0][c]];
+      col = slideRow(col);
+      board[2][c] = col[0];
+      board[1][c] = col[1];
+      board[0][c] = col[2];
+    }
+  }
+
+  if (JSON.stringify(board) !== oldBoard) {
+    addRandomTile();
+    document.getElementById("mathScore").textContent = mathScore;
+    renderBoard();
+  }
+}
+
+// Keyboard controls
+window.addEventListener("keydown", function (e) {
+  if (isMathPlaying && ["arrowup", "arrowdown", "arrowleft", "arrowright", "w", "a", "s", "d"].includes(e.key.toLowerCase())) {
+    e.preventDefault();
+  }
+  if (!isMathPlaying) return;
+  if (e.key === "ArrowLeft" || e.key.toLowerCase() === "a") move("left");
+  if (e.key === "ArrowRight" || e.key.toLowerCase() === "d") move("right");
+  if (e.key === "ArrowUp" || e.key.toLowerCase() === "w") move("up");
+  if (e.key === "ArrowDown" || e.key.toLowerCase() === "s") move("down");
+});
+
+// Touch and Swipe / Drag
+var startX = 0, startY = 0;
+var boardEl = document.getElementById("mathBoard");
+
+function handleStart(x, y) {
+  startX = x;
+  startY = y;
+}
+
+function handleEnd(endX, endY) {
+  var diffX = endX - startX;
+  var diffY = endY - startY;
+  var minSwipe = 30;
+
+  if (Math.abs(diffX) > Math.abs(diffY)) {
+    if (Math.abs(diffX) > minSwipe) {
+      move(diffX > 0 ? "right" : "left");
+    }
+  } else {
+    if (Math.abs(diffY) > minSwipe) {
+      move(diffY > 0 ? "down" : "up");
+    }
+  }
+}
+
+// Touch (Mobile phone)
+if (boardEl) {
+  boardEl.addEventListener("touchstart", function (e) {
+    handleStart(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: true });
+
+  boardEl.addEventListener("touchend", function (e) {
+    handleEnd(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+  });
+
+// Mouse (Computer screen)
+  var isMouseDown = false;
+  boardEl.addEventListener("mousedown", function (e) {
+    isMouseDown = true;
+    handleStart(e.clientX, e.clientY);
+  });
+
+  window.addEventListener("mouseup", function (e) {
+    if (isMouseDown) {
+      isMouseDown = false;
+      handleEnd(e.clientX, e.clientY);
+    }
+  });
+}
+
+// Start 30s Game
+function startMathGame() {
+  isMathPlaying = true;
+  mathScore = 0;
+  mathTimeLeft = 30;
+  board = [
+    [0, 0, 0],
+    [0, 0, 0],
+    [0, 0, 0]
+  ];
+
+  document.getElementById("mathScore").textContent = mathScore;
+  document.getElementById("mathTimer").textContent = mathTimeLeft;
+
+  addRandomTile();
+  addRandomTile();
+  renderBoard();
+
+  clearInterval(mathTimer);
+  mathTimer = setInterval(function () {
+    mathTimeLeft--;
+    document.getElementById("mathTimer").textContent = mathTimeLeft;
+    if (mathTimeLeft <= 0) {
+      endMathGame();
+    }
+  }, 1000);
+}
+
+function endMathGame() {
+  isMathPlaying = false;
+  clearInterval(mathTimer);
+
+  if (mathScore > bestScore) {
+    bestScore = mathScore;
+    localStorage.setItem("mathBestScore", bestScore);
+    document.getElementById("mathBest").textContent = bestScore;
+  }
+
+  alert("Time's Up! 🏁\nYour Final Score: " + mathScore + " points!");
+}
+
+function resetMathGame() {
+  isMathPlaying = false;
+  clearInterval(mathTimer);
+  mathScore = 0;
+  mathTimeLeft = 30;
+  document.getElementById("mathScore").textContent = "0";
+  document.getElementById("mathTimer").textContent = "30";
+
+  board = [
+    [0, 0, 0],
+    [0, 0, 0],
+    [0, 0, 0]
+  ];
+  renderBoard();
+}
+
+renderBoard();
